@@ -1,0 +1,127 @@
+/* ============================================================
+   FASTER CMS — Mobile Responsive Fix
+   Sab dashboard pages include karte hain dashboard.css ke baad
+   ============================================================ */
+
+/* ===== TABLES — horizontal scroll on all screens ===== */
+.ds-card > div[style*="overflow-x"],
+.table-responsive-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ===== TABLET (max 991px) ===== */
+@media (max-width: 991px) {
+
+    /* Sidebar */
+    .ds-sidebar { transform: translateX(-260px); }
+    .ds-sidebar.open { transform: translateX(0); box-shadow: 4px 0 24px rgba(0,0,0,.6); }
+    .ds-main { margin-left: 0 !important; }
+    .sidebar-toggle { display: inline-flex !important; }
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 1040; }
+    .sidebar-overlay.show { display: block; }
+
+    /* Topbar */
+    .ds-topbar { padding: 10px 14px; gap: 8px; flex-wrap: wrap; }
+    .ds-topbar .topbar-right { gap: 8px; }
+
+    /* Content */
+    .ds-content { padding: 14px 12px; }
+
+    /* ALL inline grid — force single column */
+    [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+
+    /* Stat grids — 2 columns on tablet */
+    [style*="repeat(auto-fit"] { grid-template-columns: repeat(2, 1fr) !important; }
+    [style*="repeat(4,1fr)"],
+    [style*="repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+    [style*="repeat(3,1fr)"],
+    [style*="repeat(3, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+
+    /* Tables */
+    .ds-table { min-width: 600px; }
+    .ds-card > div { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    /* Buttons — wrap on small screens */
+    .ds-topbar .topbar-right .btn-ds-primary,
+    .ds-topbar .topbar-right .btn-ds-outline { padding: 6px 12px; font-size: 12px; }
+
+    /* dash-grid-2 */
+    .dash-grid-2 { grid-template-columns: 1fr !important; }
+
+    /* Forms — full width */
+    .ds-form-group input[style*="width:220px"],
+    .ds-form-group select[style*="width:180px"] { width: 100% !important; }
+
+    /* Filter forms — wrap */
+    form[style*="display:flex"] { flex-wrap: wrap !important; }
+}
+
+/* ===== MOBILE (max 576px) ===== */
+@media (max-width: 576px) {
+
+    /* Topbar */
+    .ds-topbar .page-title { font-size: 13px; }
+    .ds-topbar .page-title span { display: none; }
+    .ds-content { padding: 10px 10px; }
+
+    /* Cards */
+    .ds-card-header { padding: 12px 14px; flex-wrap: wrap; gap: 8px; }
+    .ds-card-body { padding: 12px 14px; }
+
+    /* Stat cards — 2 col on mobile */
+    [style*="repeat(auto-fit"] { grid-template-columns: repeat(2, 1fr) !important; }
+    .stat-card { padding: 14px 12px; }
+    .stat-card .stat-value { font-size: 20px; }
+    .stat-card .stat-icon { width: 38px; height: 38px; font-size: 16px; margin-bottom: 10px; }
+
+    /* Buttons */
+    .btn-ds-primary, .btn-ds-outline, .btn-ds-danger { padding: 8px 12px; font-size: 12px; }
+    .btn-ds-sm { padding: 5px 10px; font-size: 11px; }
+
+    /* Action button groups — wrap */
+    div[style*="display:flex"][style*="gap:6px"],
+    div[style*="display:flex"][style*="gap:8px"],
+    div[style*="display:flex"][style*="gap:10px"],
+    div[style*="display:flex"][style*="gap:12px"] { flex-wrap: wrap; }
+
+    /* Tables */
+    .ds-table { min-width: 500px; }
+    .ds-table th, .ds-table td { padding: 9px 10px; font-size: 11px; }
+
+    /* Badges */
+    .badge-dark-success, .badge-dark-warning, .badge-dark-danger,
+    .badge-dark-info, .badge-dark-primary, .badge-dark-muted,
+    .badge-dark-purple { font-size: 10px; padding: 3px 8px; }
+
+    /* Forms */
+    .ds-form-control { font-size: 13px; padding: 9px 12px; }
+    .ds-label { font-size: 11px; }
+
+    /* Modal */
+    .modal-box { margin: 12px; padding: 20px; }
+
+    /* Profile page sidebar card */
+    [style*="grid-template-columns:280px 1fr"],
+    [style*="grid-template-columns: 280px 1fr"] { grid-template-columns: 1fr !important; }
+
+    /* Book courier — step indicator wrap */
+    div[style*="display:flex"][style*="margin-bottom:24px"] { flex-wrap: wrap; gap: 6px !important; }
+
+    /* OTP input */
+    input[style*="letter-spacing:10px"] { font-size: 22px !important; letter-spacing: 6px !important; }
+
+    /* Receipt page */
+    .actions { flex-wrap: wrap; }
+    .actions button, .actions a { flex: 1; min-width: 120px; text-align: center; justify-content: center; }
+
+    /* Footer */
+    .ds-footer { padding: 12px 14px; font-size: 11px; }
+}
+
+/* ===== VERY SMALL (max 400px) ===== */
+@media (max-width: 400px) {
+    [style*="repeat(auto-fit"] { grid-template-columns: 1fr 1fr !important; }
+    .stat-card .stat-value { font-size: 18px; }
+    .ds-topbar { padding: 8px 10px; }
+}
